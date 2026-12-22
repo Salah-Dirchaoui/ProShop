@@ -1,0 +1,23 @@
+{
+  "name": "proshop-v2",
+  "version": "1.0.0",
+  "description": "eCommerce application built with the MERN stack",
+  "homepage": "https://github.com/Salah-Dirchaoui/ProShop#readme",
+  "bugs": {
+    "url": "https://github.com/Salah-Dirchaoui/ProShop/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Salah-Dirchaoui/ProShop.git"
+  },
+  "license": "MIT",
+  "author": "Brad Traversy",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
