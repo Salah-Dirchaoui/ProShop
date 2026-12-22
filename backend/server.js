@@ -15,6 +15,10 @@ app.get('/api/products', (req, res) => {
 });
 app.get('/api/products/:id', (req, res) => {
   const product = products.find((p) => p._id === req.params.id);
-  res.json(product);
+  if (product) {
+    res.json(product);
+  } else {
+    res.status(404).json({ message: 'Product not found' });
+  }
 });
 app.listen(port, () => console.log(`Server running on port ${port}`));
