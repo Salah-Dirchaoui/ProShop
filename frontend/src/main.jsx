@@ -7,6 +7,8 @@ import './assets/styles/index.css'
 import App from './App.jsx'
 import Home from './screens/Home.jsx'
 import ProductDetails from './screens/ProductDetails.jsx'
+import { Provider } from 'react-redux'
+import store from './store.js'
 
 
 
@@ -28,6 +30,8 @@ const router = createBrowserRouter(
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <Provider store={store}>
+      <RouterProvider router={router} />
+    </Provider>
   </StrictMode>,
 )
