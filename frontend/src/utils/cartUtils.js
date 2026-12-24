@@ -5,7 +5,7 @@ export const addDecimals = (num) => {
 export const updateCart = (state) => {
   // Calculate items price
   state.itemsPrice = addDecimals(
-    state.cartItem.reduce((acc, item) => acc + item.price * item.qty, 0),
+    state.cartItems.reduce((acc, item) => acc + item.price * item.qty, 0),
   );
   //Calculate shipping price
   state.shippingPrice = addDecimals(state.itemsPrice > 100 ? 0 : 10);

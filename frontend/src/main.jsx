@@ -7,6 +7,7 @@ import './assets/styles/index.css'
 import App from './App.jsx'
 import Home from './screens/Home.jsx'
 import ProductDetails from './screens/ProductDetails.jsx'
+import Cart from './screens/Cart.jsx'
 import { Provider } from 'react-redux'
 import store from './store.js'
 
@@ -17,6 +18,7 @@ const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path='/' element={<App />}>
       <Route index={true} path='/' element={<Home />} />
+      <Route path='/cart' element={<Cart />} />
       <Route path='/product/:id' element={<ProductDetails />} />
     </Route>
   )

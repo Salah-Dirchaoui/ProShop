@@ -4,7 +4,7 @@ import { LinkContainer } from 'react-router-bootstrap'
 import { useSelector } from 'react-redux'
 import logo from '../assets/logo.png'
 const Header = () => {
-  const { cartItem } = useSelector((state) => state.cart)
+  const { cartItems } = useSelector((state) => state.cart)
   return (
     <header>
       <Navbar bg='dark' variant='dark' expand='md' collapseOnSelect>
@@ -18,9 +18,9 @@ const Header = () => {
             <Nav className='ms-auto'>
               <LinkContainer to='/cart'>
                 <Nav.Link><FaShoppingCart /> Cart
-                  {cartItem.length > 0 && (
+                  {cartItems.length > 0 && (
                     <Badge pill bg='danger' style={{ marginLeft: '5px' }}>
-                      {cartItem.reduce((a, c) => a + c.qty, 0)}
+                      {cartItems.reduce((a, c) => a + c.qty, 0)}
                     </Badge>
                   )}
                 </Nav.Link>

@@ -3,7 +3,7 @@ import { updateCart } from '../utils/cartUtils';
 
 const initialState = localStorage.getItem('cart')
   ? JSON.parse(localStorage.getItem('cart'))
-  : { cartItem: [] };
+  : { cartItems: [] };
 
 const cartSlice = createSlice({
   name: 'cart',
@@ -11,13 +11,13 @@ const cartSlice = createSlice({
   reducers: {
     addToCart: (state, action) => {
       const item = action.payload;
-      const existItem = state.cartItem.find((x) => x._id === item._id);
+      const existItem = state.cartItems.find((x) => x._id === item._id);
       if (existItem) {
-        state.cartItem = state.cartItem.map((x) =>
+        state.cartItems = state.cartItems.map((x) =>
           x._id === existItem._id ? item : x,
         );
       } else {
-        state.cartItem = [...state.cartItem, item];
+        state.cartItems = [...state.cartItems, item];
       }
       return updateCart(state);
     },
